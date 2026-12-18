@@ -1,0 +1,11 @@
+{
+  "name": "echo-radar",
+  "version": "1.0.0",
+  "description": "Laptop sonar in the browser: chirp, listen, measure distance from the echo delay.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echo Radar: laptop sonar</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>Echo Radar</h1>
+      <span class="tag">your laptop, but a bat</span>
+    </div>
+    <div id="status" class="status">Idle. Press Start.</div>
+  </header>
+
+  <main>
+    <section class="panel radar-panel">
+      <canvas id="radar"></canvas>
+      <div class="readout">
+        <div class="label">Nearest moving thing</div>
+        <div class="big"><span id="distance">--</span><span class="unit">m</span></div>
+        <div class="sub" id="detail">no echo yet</div>
+      </div>
+    </section>
+
+    <section class="side">
+      <div class="panel">
+        <h2>Echo profile <small>background removed</small></h2>
+        <canvas id="profile"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Range over time <small>newest at the top</small></h2>
+        <canvas id="waterfall"></canvas>
+      </div>
+    </section>
+
+    <section class="panel controls">
+      <div class="buttons">
+        <button id="start" class="primary">Start</button>
+        <button id="calibrate" disabled>Calibrate (empty room)</button>
+        <button id="demo">Demo (simulated)</button>
+      </div>
+
+      <div class="grid">
+        <label>Chirp band
+          <select id="band">
+            <option value="15000,19000" selected>15 to 19 kHz (near silent)</option>
+            <option value="4000,8000">4 to 8 kHz (audible, for testing)</option>
+            <option value="8000,14000">8 to 14 kHz (audible, sharper)</option>
+          </select>
+        </label>
+        <label>Max range
+          <select id="range">
+            <option value="2">2 m</option>
+            <option value="3" selected>3 m</option>
+            <option value="5">5 m</option>
+          </select>
+        </label>
+        <label>Volume <output id="volumeOut">50%</output>
+          <input id="volume" type="range" min="0.05" max="1" step="0.05" value="0.5">
+        </label>
+        <label>Average over <output id="avgOut">3</output> chirps
+          <input id="avg" type="range" min="1" max="24" step="1" value="3">
+        </label>
+        <label>Detection threshold <output id="threshOut">6x</output>
+          <input id="thresh" type="range" min="3" max="20" step="1" value="6">
+        </label>
+        <label class="check">
+          <input id="drift" type="checkbox">
+          Follow slow drift (things that stop moving fade out)
+        </label>
+      </div>
+
+      <div class="meter">
+        <span>Mic level</span>
+        <div class="bar"><div id="level"></div></div>
+        <span id="directInfo">direct path: --</span>
+      </div>
+    </section>
+
+    <section class="panel notes">
+      <h2>Honest notes</h2>
+      <ul>
+        <li>It is fuzzy. Expect a usable range of roughly 0.3 to 3 m, and that depends a lot on your speakers and mic.</li>
+        <li>It works best with something big and flat: a person, a book, a cutting board. Move it toward and away from the laptop.</li>
+        <li>It measures distance only. One mic cannot tell direction, so the radar shows arcs, not dots.</li>
+        <li>Press Calibrate with nothing moving nearby. That records the room so walls and the desk can be subtracted.</li>
+        <li>Use the built-in speakers and mic, not headphones or Bluetooth. If nothing shows up, raise the volume or try an audible band.</li>
+        <li>15 to 19 kHz is quiet to most adults but not silent. Pets and younger people may hear it. Keep the volume sensible.</li>
+        <li>Demo mode is fake data, made in the page, so you can see what a good signal looks like.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
